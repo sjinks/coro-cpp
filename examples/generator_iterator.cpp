@@ -6,10 +6,10 @@
 namespace {
 
 //! [generator example]
-wwa::coro::generator<int> first_n(std::size_t n)
+wwa::coro::generator<std::size_t> first_n(std::size_t n)
 {
-    int v = 0;
-    while (static_cast<std::size_t>(v) < n) {
+    std::size_t v = 0;
+    while (v < n) {
         co_yield v;
         ++v;
     }
